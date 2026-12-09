@@ -23,7 +23,10 @@ function Cart() {
               return (
                 <div className="product" key={product.id}>
                   <div className="image">
-                    <img src={product.image} alt={product.title} />
+                    <img
+                    src={`${process.env.PUBLIC_URL}${product.image}`}
+                    alt={product.title}
+                  />
                   </div>
                   <div className="info">
                     <h3>Title: {product.title}</h3>

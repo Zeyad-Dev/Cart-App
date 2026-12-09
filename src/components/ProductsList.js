@@ -23,7 +23,10 @@ function ProductsList() {
             {products.map((product) => (
               <div className="card" key={product.id}>
                 <div className="image">
-                  <img src={product.image} alt={product.title} />
+                  <img
+                  src={`${process.env.PUBLIC_URL}${product.image}`}
+                  alt={product.title}
+                />
                 </div>
                 <div className="card-body">
                   <h3>{product.title.slice(0, 15)}...</h3>

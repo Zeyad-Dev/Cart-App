@@ -1,11 +1,11 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import products from "../data/products.json";
+
+// The catalog ships with the app (src/data/products.json) instead of being
+// fetched from a third-party API, so the demo always has products to show.
 export const fetchProducts = createAsyncThunk(
   "productsSlice/fetchProducts",
-  async () => {
-    const res = await fetch("https://fakestoreapi.com/products");
-    const data = await res.json();
-    return data;
-  }
+  async () => products
 );
 const productsSlice = createSlice({
   initialState: [],
