@@ -1,22 +1,24 @@
+import { useEffect, useState } from "react";
 import { Button, Container } from "react-bootstrap";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import "./ViewDetails.css";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../rtk/cart-slice";
-import products from "../data/products.json";
+import Loading from "./Loading";
 
 function ViewDetails() {
   const dispatch = useDispatch();
+  const [product, setProduct] = useState(null);
   const { id } = useParams();
-  const product = products.find((item) => String(item.id) === String(id));
-
-  if (!product) {
+  useEffect(() => {
+    fetch(`https://fakestoreapi.com/products/${id}`)
+      .then((res) => res.json())
+      .then((data) => setProduct(data));
+  }, [id]);
+  if (product === null) {
     return (
       <Container className="details-contnet">
-        <h2>Product not found</h2>
-        <Link to="/" className="btn btn-danger">
-          Back to products
-        </Link>
+        <Loading />
       </Container>
     );
   }
@@ -24,10 +26,7 @@ function ViewDetails() {
     <div className="details">
       <div className="container">
         <div className="image">
-          <img
-            src={`${process.env.PUBLIC_URL}${product.image}`}
-            alt={product.title}
-          />
+          <img src={product.image} alt={product.title} />
         </div>
         <div className="body">
           <h2>{product.title}</h2>
